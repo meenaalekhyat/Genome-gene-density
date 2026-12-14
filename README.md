@@ -1,4 +1,4 @@
-# Chromosome-Linear-Regression
+# Genome Gene Density
 
 This notebook explores predicting gene density along the human genome from DNA sequence features.
 
