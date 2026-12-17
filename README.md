@@ -45,8 +45,12 @@ Negative binomial vs. Poisson (full data): AIC 16,036 vs 21,891. Variance of gen
 Although R² measures how much variation in gene counts a model explains, it does not account for the non-negative, discrete nature of the target variable. Linear regression produced 222 negative out-of-fold predictions, whereas Poisson regression and Poisson-loss gradient boosting generated strictly positive predictions and achieved lower Poisson deviance despite comparable or lower R² scores.
 
 ## What the model learned
-![SHAP summary](figures/shap_beeswarm.png)
-![GC effect](figures/shap_gc.png)
+
+| gb_squared | random R2=0.408 | grouped R2=0.371 | grouped deviance=4.184 |
+| gb_Poisson | random R2=0.414 | grouped R2=0.382 | grouped deviance=4.097 |
+
+<img width="572" height="453" alt="image" src="https://github.com/user-attachments/assets/6a8dbeac-6cf6-49c9-81f6-47c8f998b6dd" />
+
 
 SHAP analysis of the Poisson-loss gradient boosting model identified GC content as the dominant predictive feature, with a distinctly nonlinear relationship between nucleotide composition and predicted gene density.
 
