@@ -59,7 +59,8 @@ At GC fractions below approximately 36–37%, the model assigned strongly negati
 Repeat fraction had comparatively little predictive influence across most windows. However, extremely repeat-rich regions exhibited strongly negative SHAP values, revealing a nonlinear pattern that was not captured adequately by a single global regression coefficient.
 
 ## Case study: the KRTAP cluster
-![chr21 GC vs genes](figures/chr21_gc_vs_genes.png)
+<img width="562" height="432" alt="image" src="https://github.com/user-attachments/assets/e60affed-c455-49fe-8227-c21dc82ef05e" />
+
 
 An exploratory analysis of chromosome 21 revealed a striking exception to the general association between GC content and gene density. The 30–31 Mb window contained 34 protein-coding genes despite having a relatively low GC content of approximately 37%.
 
