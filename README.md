@@ -109,7 +109,7 @@ Place the following files in the notebook's working directory:
 
 - `human_genes.csv` — Ensembl BioMart gene identifiers,
   chromosome names and gene biotypes.
-- `mart_export (1).txt` — Ensembl BioMart gene identifiers
+- `ensemble_gene_coords.txt` — Ensembl BioMart gene identifiers
   and genomic coordinates.
 - `GCF_000001405.40_GRCh38.p14_assembly_report.txt` —
   GRCh38 assembly report from NCBI.
