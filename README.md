@@ -2,10 +2,10 @@
 
 Predicting how many protein-coding genes sit in each 1 Mb window of the human genome, using only features computed from the raw DNA sequence.
 
-**Headline:** A 5 % increase in GC content is associated with 2.36x the expected protein-coding gene count, yet nonlinear machine learning offers only a little improvement over Linear Regression.
+**Headline:** A 5-percentage-point increase in GC content is associated with 2.36x the expected protein-coding gene count, yet nonlinear machine learning offers only a little improvement over Linear Regression.
 
 ## Key findings
--  Chromosome length alone is a poor predictor. An initial chromosome-level linear regression produced a test R2 of -0.889, performing worse than mean-based benchmark. This caused a pivot to local, sequence derived features at 1Mb resolution instead of chromosome level analysis.
+-  Chromosome length alone is a poor predictor. An initial chromosome-level linear regression produced a test R2 of -0.889, it came from a 6-chromosome test set and LOOCV gave about 0.21, performing worse than mean-based benchmark. This caused a pivot to local, sequence derived features at 1Mb resolution instead of chromosome level analysis.
 -  GC content is the dominant predictive feature. Negative binomial regression estimated that a five-percentage-point increase in GC content corresponds to approximately 2.36 times the expected protein-coding gene count, controlling for repeat fraction.
 - Gene counts are substantially overdispersed. The variance was approximately 10.3 times the mean, motivating a negative binomial model over a Poisson model. Accounting for overdispersion substantially weakened the apparent positive association between repeat fraction and gene density.
 -  Gradient boosting reveals nonlinear relationships. SHAP analysis identified a sharp reduction in predicted gene density at very low GC content, followed by a progressive increase and eventual plateau. Extremely repeat-rich regions also exhibited strong negative contributions to predictions.
@@ -46,8 +46,6 @@ Although R² measures how much variation in gene counts a model explains, it doe
 
 ## What the model learned
 
-| gb_squared | random R2=0.408 | grouped R2=0.371 | grouped deviance=4.184 |
-| gb_Poisson | random R2=0.414 | grouped R2=0.382 | grouped deviance=4.097 |
 
 <img width="572" height="453" alt="image" src="https://github.com/user-attachments/assets/6a8dbeac-6cf6-49c9-81f6-47c8f998b6dd" />
 
