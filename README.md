@@ -12,6 +12,7 @@ Predicting how many protein-coding genes sit in each 1 Mb window of the human ge
 - Gene counts are substantially overdispersed. The variance was approximately 10.3 times the mean, motivating a negative binomial model over a Poisson model. Accounting for overdispersion substantially weakened the apparent positive association between repeat fraction and gene density.
 -  Gradient boosting reveals nonlinear relationships. SHAP analysis identified a sharp reduction in predicted gene density at very low GC content, followed by a progressive increase and eventual plateau. Extremely repeat-rich regions also exhibited strong negative contributions to predictions.
 -  **Model complexity is not the primary bottleneck.** Gradient boosting with Poisson loss improved count-based prediction error but achieved approximately the same held-out R² as linear regression, suggesting that additional biological features may offer greater improvements than increasing model complexity alone.
+- **CpG features add information beyond GC content.** Adding CpG density and CpG observed/expected improved held-out R² from 0.382 to 0.406 and reduced Poisson deviance by ~8% at 1 Mb resolution, and the gain was ~2.6× larger at 250 kb.
 
 ## Data
 | Source | What I used |
@@ -25,6 +26,8 @@ Predicting how many protein-coding genes sit in each 1 Mb window of the human ge
    - **GC content**: fraction of G/C among sequenced bases
    - **Repeat fraction**: fraction of soft-masked (lowercase) bases
    - **N fraction**: fraction of unsequenced bases
+   - **CpG density**: CG dinucleotides per sequenced base
+   - **CpG observed/expected**: CG count × sequenced bases ÷ (C count × G count)
 3. Count protein-coding genes starting in each window (20,094 genes in total, matching independent per-chromosome counts).
 4. Drop windows that are ≥50% unsequenced (2,964 windows remain).
 
@@ -69,6 +72,29 @@ This interval contains members of the keratin-associated protein (KRTAP) gene fa
 Excluding this single window increased the Pearson correlation between GC content and gene count on chromosome 21 from 0.505 to 0.719.
 
 Rather than treating this observation as erroneous data, I retained it as a biologically informative outlier. It highlights an important limitation of composition-based prediction: windows with similar nucleotide composition can exhibit substantially different gene densities due to underlying genomic architecture.
+
+## CpG features and window size
+
+**Motivation.** CpG dinucleotides are strongly depleted across the human genome (median observed/expected = 0.21 in this dataset) but remain enriched in CpG islands, which often mark gene promoters. CpG features should therefore carry gene-specific information that overall GC content does not.
+
+**Result at 1 Mb.** On their own, CpG features correlated less with gene count than GC did (Spearman ρ: GC 0.68, CpG density 0.62, CpG o/e 0.53), and CpG density was highly correlated with GC (ρ = 0.91). Even so, adding them to the Poisson-loss gradient boosting model improved held-out performance, because CpG o/e captures CpG enrichment *relative to* GC content.
+
+**Hypothesis.** CpG islands are roughly 1 kb long, so their signal is diluted ~1,000-fold inside a 1 Mb window. If dilution limits the CpG signal, CpG features should help more in smaller windows.
+
+**Test.** I rebuilt the dataset with 250 kb windows (11,795 usable windows) and repeated the comparison.
+
+| Window size | Features | Grouped R² ↑ | Poisson deviance ↓ |
+|---|---|---|---|
+| 1 Mb | GC + repeat | 0.382 | 4.097 |
+| 1 Mb | GC + repeat + CpG | **0.406** | **3.785** |
+| 250 kb | GC + repeat | 0.280 | 1.906 |
+| 250 kb | GC + repeat + CpG | **0.342** | **1.723** |
+
+**Findings.**
+- The R² gain from CpG features rose from **+0.024 at 1 Mb to +0.062 at 250 kb** (~2.6×), consistent with the dilution hypothesis.
+- The maximum CpG o/e rose from 0.53 (1 Mb) to 1.10 (250 kb): smaller windows let CpG-island-rich regions show through instead of being averaged away.
+- Overall R² is lower at 250 kb because each window holds only a few genes, so more of the variation is random placement of individual genes that no sequence feature can predict.
+- Deviance values are not comparable across window sizes (the counts are on different scales); only the within-size improvement is meaningful.
 
 ## Limitations & next steps
 - Limited feature representation: GC content and repeat fraction are the only predictive features currently used. N fraction is used for quality filtering rather than prediction.
