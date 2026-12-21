@@ -1,5 +1,7 @@
 # Genome Gene Density
 
+![tests](https://github.com/meenaalekhyat/Genome-gene-density/actions/workflows/tests.yml/badge.svg)
+
 Predicting how many protein-coding genes sit in each 1 Mb window of the human genome, using only features computed from the raw DNA sequence.
 
 **Headline:** A 5-percentage-point increase in GC content is associated with 2.36x the expected protein-coding gene count, yet nonlinear machine learning offers only a little improvement over Linear Regression.
@@ -98,10 +100,13 @@ Future work will investigate:
 ## How to run
 
 ### 1. Install dependencies
-
+- install with:
 ```bash
-pip install pandas numpy matplotlib scikit-learn statsmodels shap jupyter
+ pip install -r requirements.txt
+
 ```
+- the functions live in genome_density.py
+- run the tests with python -m pytest
 
 ### 2. Prepare input data
 
